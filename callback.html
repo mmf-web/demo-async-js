@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Async JavaScript</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen flex flex-col items-center gap-8">
+    <h1 class="text-3xl font-bold">Async JavaScript</h1>
+    <a href="https://github.com/mmf-web/demo-async-js" class="underline">Вернуться на GitHub</a>
+
+    <nav class="flex gap-4 mt-4">
+      <a href="index.html" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors">
+        Home
+      </a>
+      <a href="callback.html" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors">
+        Callbacks
+      </a>
+      <a href="promises.html" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors">
+        Promises
+      </a>
+      <a
+        href="async-await.html"
+        class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
+      >
+        Async/Await
+      </a>
+    </nav>
+
+    <button id="callback-btn" class="bg-gray-200 p-5 cursor-pointer disabled:bg-gray-50">Start Callback Hell</button>
+    <div id="output" class="mt-4 p-4 bg-gray-100 rounded max-w-md"></div>
+    <script>
+      const outputEl = document.getElementById('output')
+
+      function callbackHell() {
+        outputEl.innerHTML = '<p>Starting callback hell...</p>'
+
+        setTimeout(() => {
+          outputEl.innerHTML += '<p>Step 1: First operation completed</p>'
+          setTimeout(() => {
+            outputEl.innerHTML += '<p>Step 2: Second operation completed</p>'
+            setTimeout(() => {
+              outputEl.innerHTML += '<p>Step 3: Third operation completed</p>'
+              setTimeout(() => {
+                outputEl.innerHTML += '<p>Step 4: Fourth operation completed</p>'
+                setTimeout(() => {
+                  outputEl.innerHTML += '<p>Step 5: Final operation completed - Callback Hell finished!</p>'
+                  outputEl.innerHTML +=
+                    '<p class="text-red-600 font-bold">This is callback hell - deeply nested callbacks!</p>'
+                }, 1000)
+              }, 1000)
+            }, 1000)
+          }, 1000)
+        }, 1000)
+      }
+
+      document.getElementById('callback-btn').addEventListener('click', callbackHell)
+    </script>
+  </body>
+</html>

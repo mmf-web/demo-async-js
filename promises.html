@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Async JavaScript</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="min-h-screen flex flex-col items-center gap-8">
+    <h1 class="text-3xl font-bold">Async JavaScript</h1>
+    <a href="https://github.com/mmf-web/demo-async-js" class="underline">Вернуться на GitHub</a>
+
+    <nav class="flex gap-4 mt-4">
+      <a href="index.html" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
+        >Home</a
+      >
+      <a href="callback.html" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
+        >Callbacks</a
+      >
+      <a href="promises.html" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors"
+        >Promises</a
+      >
+      <a href="async-await.html" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 transition-colors"
+        >Async/Await</a
+      >
+    </nav>
+
+    <button id="promises-btn" class="bg-gray-200 p-5 cursor-pointer disabled:bg-gray-50">Start Promises Chain</button>
+    <div id="output" class="mt-4 p-4 bg-gray-100 rounded max-w-md"></div>
+    <script>
+      let outputEl = document.getElementById('output')
+
+      function run() {
+        outputEl.innerHTML = '<p>Starting promises chain...</p>'
+
+        new Promise((resolve) => setTimeout(resolve, 1000))
+          .then(function () {
+            outputEl.innerHTML += '<p>First operation completed</p>'
+            return new Promise((resolve) => setTimeout(resolve, 1000))
+          })
+          .then(function () {
+            outputEl.innerHTML += '<p>Second operation completed</p>'
+            return new Promise((resolve) => setTimeout(resolve, 1000))
+          })
+          .then(function () {
+            outputEl.innerHTML += '<p>Third operation completed</p>'
+            return new Promise((resolve) => setTimeout(resolve, 1000))
+          })
+          .then(function () {
+            outputEl.innerHTML += '<p>Fourth operation completed</p>'
+            return new Promise((resolve) => setTimeout(resolve, 1000))
+          })
+          .then(function () {
+            outputEl.innerHTML += '<p>Final operation completed - Promises Chain finished!</p>'
+            outputEl.innerHTML += '<p class="text-green-600 font-bold">This is promises - clean and readable!</p>'
+          })
+          .catch(function (error) {
+            outputEl.innerHTML += `<p class="text-red-600 font-bold">Error: ${error.message}</p>`
+          })
+      }
+
+      document.getElementById('promises-btn').addEventListener('click', run)
+    </script>
+  </body>
+</html>
